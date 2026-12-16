@@ -1,924 +1,554 @@
-# \# IoT Monitor
+\# IoT Monitor
 
-# 
 
-# \### ESP32-based wireless sensor monitoring system | Bachelor's thesis project
 
-# 
+\*\*ESP32-based wireless sensor monitoring system\*\*  
 
-# !\[ESP32](https://img.shields.io/badge/Hardware-ESP32-E7352C)
+\*Bachelor's thesis project\*
 
-# !\[Python](https://img.shields.io/badge/Python-Desktop-3776AB)
 
-# !\[Flutter](https://img.shields.io/badge/Flutter-Android-02569B)
 
-# !\[Dart](https://img.shields.io/badge/Language-Dart-0175C2)
+!\[ESP32](https://img.shields.io/badge/Hardware-ESP32-E7352C)
 
-# !\[C++](https://img.shields.io/badge/Language-C++-00599C)
+!\[Python](https://img.shields.io/badge/Python-Desktop-3776AB)
 
-# !\[MQTT](https://img.shields.io/badge/Protocol-MQTT-660066)
+!\[Flutter](https://img.shields.io/badge/Flutter-Android-02569B)
 
-# !\[Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-blue)
+!\[Dart](https://img.shields.io/badge/Language-Dart-0175C2)
 
-# !\[Release](https://img.shields.io/badge/Release-Beta-orange)
+!\[C++](https://img.shields.io/badge/Language-C%2B%2B-00599C)
 
-# 
+!\[MQTT](https://img.shields.io/badge/Protocol-MQTT-660066)
 
-# IoT Monitor is a local-network IoT system for monitoring temperature and relative humidity.
+!\[Release](https://img.shields.io/badge/Release-Beta-orange)
 
-# 
 
-# It combines ESP32 wireless sensor nodes, Wi-Fi and MQTT communication, a Windows desktop application and a Flutter-based Android application.
 
-# 
+IoT Monitor is a local-network IoT system for monitoring \*\*temperature\*\* and \*\*relative humidity\*\* using ESP32-based wireless sensor nodes.
 
-# Developed as part of my bachelor's thesis, the project covers embedded firmware, network communication, sensor integration, application development, device configuration, software testing and deployment.
 
-# 
 
-# \---
+The project combines:
 
-# 
 
-# \## Download
 
-# 
+\- \*\*ESP32 + SHT3x\*\* embedded sensor nodes
 
-# Prebuilt applications and compiled ESP32 firmware are available through GitHub Releases.
+\- \*\*Wi-Fi + MQTT\*\* communication
 
-# 
+\- a \*\*Python desktop application\*\*
 
-# | Application | Version | Download |
+\- a \*\*Flutter Android application\*\*
 
-# |---|---|---|
+\- device setup, monitoring, synchronization and firmware update workflows
 
-# | Windows Desktop | 0.9.2 Beta | \[Download EXE](https://github.com/coaa-n/iot-monitor/releases/download/v0.9.2-beta/IoT\_Monitor\_Setup\_Beta\_0.9.2.exe) |
 
-# | Android | 0.2.1 | \[Download APK](https://github.com/coaa-n/iot-monitor/releases/download/v0.9.2-beta/IoT\_Monitor\_Android\_0.2.1.apk) |
 
-# | ESP32 Firmware | Factory image | \[Download BIN](https://github.com/coaa-n/iot-monitor/releases/download/v0.9.2-beta/IoTMonitor.factory.bin) |
+\---
 
-# 
 
-# \[View release notes and all available downloads](https://github.com/coaa-n/iot-monitor/releases)
 
-# 
+\## Downloads
 
-# The applications are provided as an academic beta release for demonstration and testing on a trusted local network.
 
-# 
 
-# \---
+| Application | Version | Download |
 
-# 
+|---|---|---|
 
-# \## Features
+| Windows Desktop | 0.9.2 Beta | \[Download EXE](https://github.com/coaa-n/iot-monitor/releases/download/v0.9.2-beta/IoT\_Monitor\_Setup\_Beta\_0.9.2.exe) |
 
-# 
+| Android App | 0.2.1 | \[Download APK](https://github.com/coaa-n/iot-monitor/releases/download/v0.9.2-beta/IoT\_Monitor\_Android\_0.2.1.apk) |
 
-# \### Embedded firmware
+| ESP32 Firmware | Factory image | \[Download BIN](https://github.com/coaa-n/iot-monitor/releases/download/v0.9.2-beta/IoTMonitor.factory.bin) |
 
-# 
 
-# \- ESP32-based wireless sensor nodes.
 
-# \- SHT3x temperature and humidity sensors over I2C.
+\[View all releases](https://github.com/coaa-n/iot-monitor/releases)
 
-# \- Wi-Fi and MQTT communication.
 
-# \- Automatic MQTT broker discovery.
 
-# \- Configurable measurement intervals.
+\---
 
-# \- Optional ESP32 deep sleep mode.
 
-# \- Persistent device configuration.
 
-# \- USB and Wi-Fi device provisioning.
+\## Key Features
 
-# 
 
-# \### Windows desktop application
 
-# 
+\### Embedded firmware
 
-# \- Real-time temperature and humidity monitoring.
+\- ESP32-based wireless sensor node
 
-# \- Support for multiple sensor nodes.
+\- SHT3x temperature and humidity sensing over I2C
 
-# \- Device status monitoring.
+\- Wi-Fi and MQTT communication
 
-# \- Historical data visualization.
+\- Configurable measurement interval
 
-# \- Temperature and humidity graphs.
+\- Optional deep sleep mode
 
-# \- Measurement history export.
+\- Persistent local configuration
 
-# \- Remote sensor configuration.
+\- USB and Wi-Fi provisioning
 
-# \- ESP32 firmware installation over USB.
 
-# \- Local synchronization service for Android devices.
 
-# \- Windows installer and portable build workflows.
+\### Desktop application
 
-# 
+\- Real-time monitoring of multiple nodes
 
-# \### Android application
+\- Temperature and humidity history
 
-# 
+\- Graph visualization
 
-# \- Real-time sensor monitoring.
+\- Sensor configuration
 
-# \- Temperature and humidity graphs.
+\- Firmware flashing over USB
 
-# \- Device status monitoring.
+\- Measurement export
 
-# \- Automatic desktop discovery.
+\- Local sync service for Android
 
-# \- Desktop synchronization using a pairing code.
 
-# \- Adding and configuring ESP32 devices over Wi-Fi.
 
-# \- Remote measurement interval and deep sleep configuration.
+\### Android application
 
-# 
+\- Real-time monitoring
 
-# This repository contains the local-network (LAN) edition. The desktop-side services must be available for normal mobile monitoring. This edition does not require a cloud service.
+\- Historical graphs
 
-# 
+\- Sensor pairing over Wi-Fi
 
-# \---
+\- Desktop synchronization
 
-# 
+\- Remote device configuration
 
-# \## System architecture
+\- Mobile access on the same LAN
 
-# 
 
-# ```mermaid
 
-# flowchart LR
+\---
 
-# &#x20;   S\[SHT3x sensor] -->|I2C| E\[ESP32 node]
 
-# &#x20;   E <-->|Wi-Fi / MQTT| B\[Local MQTT broker]
 
-# &#x20;   B <--> D\[Python desktop application]
+\## System Architecture
 
-# &#x20;   D <--> Y\[Local sync server]
 
-# &#x20;   Y <-->|HTTP / LAN| M\[Flutter Android application]
 
-# ```
+```mermaid
 
-# 
+flowchart LR
 
-# The ESP32 reads temperature and humidity measurements from the SHT3x sensor and publishes the data over MQTT.
+&#x20;   S\[SHT3x sensor] -->|I2C| E\[ESP32 node]
 
-# 
+&#x20;   E <-->|Wi-Fi / MQTT| B\[Local MQTT broker]
 
-# The desktop application provides the local monitoring environment, device management, historical data visualization and synchronization services.
+&#x20;   B <--> D\[Python desktop application]
 
-# 
+&#x20;   D <--> Y\[Local sync server]
 
-# The Android application allows users to monitor and configure sensor nodes from a mobile device connected to the same local network.
+&#x20;   Y <-->|HTTP / LAN| M\[Flutter Android application]
 
-# 
+```
 
-# \### Communication interfaces
 
-# 
 
-# | Interface | Purpose |
+The ESP32 reads temperature and humidity data from the SHT3x sensor and publishes measurements via MQTT.
 
-# |---|---|
 
-# | I2C | Communication between ESP32 and SHT3x |
 
-# | UART / USB | Firmware installation and device configuration |
+The desktop application acts as the local monitoring center, while the Android application connects through the desktop-side sync interface on the same local network.
 
-# | Wi-Fi | Wireless network connectivity |
 
-# | MQTT | Sensor measurements, device status and configuration messages |
 
-# | HTTP | Local device provisioning and desktop synchronization |
+\---
 
-# | UDP | Automatic network discovery |
 
-# 
 
-# \---
+\## Screenshots
 
-# 
 
-# \## Application screenshots
 
-# 
+\### Desktop application
 
-# \### Windows desktop application
 
-# 
 
-# \#### Real-time monitoring
+\#### Dashboard
 
-# 
+!\[Desktop dashboard](assets/images/desktop-dashboard.png)
 
-# !\[Desktop dashboard](assets/images/desktop-dashboard.png)
 
-# 
 
-# \#### Historical temperature and humidity graphs
+\#### Historical graphs
 
-# 
+!\[Desktop graphs](assets/images/desktop-graphs.png)
 
-# !\[Desktop graphs](assets/images/desktop-graphs.png)
 
-# 
 
-# \#### Device configuration and USB setup
+\#### Configuration and USB setup
 
-# 
 
-# | Device configuration | USB setup |
 
-# |---|---|
+| Configuration | USB setup |
 
-# | !\[Device configuration](assets/images/desktop-configuration.png) | !\[USB setup](assets/images/desktop-usb-setup.png) |
+|---|---|
 
-# 
+| !\[Desktop configuration](assets/images/desktop-configuration.png) | !\[Desktop USB setup](assets/images/desktop-usb-setup.png) |
 
-# \#### Firmware installation and data export
 
-# 
 
-# | Firmware installation | Historical data export |
+\#### Firmware update and export
 
-# |---|---|
 
-# | !\[Firmware installation](assets/images/desktop-firmware.png) | !\[Data export](assets/images/desktop-export.png) |
 
-# 
+| Firmware update | Export |
 
-# \### Android application
+|---|---|
 
-# 
+| !\[Desktop firmware](assets/images/desktop-firmware.png) | !\[Desktop export](assets/images/desktop-export.png) |
 
-# <p align="center">
 
-# &#x20; <img src="assets/images/android-dashboard.jpg" alt="Android dashboard" width="230">
 
-# &#x20; <img src="assets/images/android-graphs.jpg" alt="Android historical graphs" width="230">
+\### Android application
 
-# </p>
 
-# 
 
-# <p align="center">
+<p align="center">
 
-# &#x20; <em>Real-time monitoring and historical graphs</em>
+&#x20; <img src="assets/images/android-dashboard.jpg" alt="Android dashboard" width="220">
 
-# </p>
+&#x20; <img src="assets/images/android-graphs.jpg" alt="Android graphs" width="220">
 
-# 
+</p>
 
-# <p align="center">
 
-# &#x20; <img src="assets/images/android-pairing.jpg" alt="Wi-Fi sensor pairing" width="200">
 
-# &#x20; <img src="assets/images/android-configuration.jpg" alt="Android device configuration" width="200">
+<p align="center"><em>Real-time monitoring and historical graphs</em></p>
 
-# &#x20; <img src="assets/images/android-sync.jpg" alt="Desktop synchronization" width="200">
 
-# </p>
 
-# 
+<p align="center">
 
-# <p align="center">
+&#x20; <img src="assets/images/android-pairing.jpg" alt="Android pairing" width="180">
 
-# &#x20; <em>Sensor pairing, device configuration and desktop synchronization</em>
+&#x20; <img src="assets/images/android-configuration.jpg" alt="Android configuration" width="180">
 
-# </p>
+&#x20; <img src="assets/images/android-sync.jpg" alt="Android sync" width="180">
 
-# 
+</p>
 
-# \---
 
-# 
 
-# \## Hardware
+<p align="center"><em>Sensor pairing, configuration and desktop synchronization</em></p>
 
-# 
 
-# <p align="center">
 
-# &#x20; <img src="assets/images/hardware.jpg" alt="ESP32 development board with SHT3x sensor" width="320">
+\---
 
-# </p>
 
-# 
 
-# <p align="center">
+\## Hardware
 
-# &#x20; <em>ESP32 wireless sensor node with an SHT3x temperature and humidity sensor</em>
 
-# </p>
 
-# 
+<p align="center">
 
-# \### Hardware components
+&#x20; <img src="assets/images/hardware.jpg" alt="ESP32 with SHT3x sensor" width="320">
 
-# 
+</p>
 
-# | Component | Purpose |
 
-# |---|---|
 
-# | ESP32 | Embedded processing and wireless communication |
+<p align="center"><em>ESP32 wireless sensor node with an SHT3x temperature and humidity sensor</em></p>
 
-# | SHT3x | Temperature and relative humidity measurement |
 
-# | USB cable | Power supply, programming and serial communication |
 
-# | Connecting wires | Sensor-to-microcontroller connection |
+\---
 
-# 
 
-# The system supports multiple independent ESP32 sensor nodes connected to the same local monitoring environment.
 
-# 
+\## Technologies
 
-# \---
 
-# 
 
-# \## Hardware and technologies
+| Layer | Technologies |
 
-# 
+|---|---|
 
-# | Layer | Technology |
+| Embedded | ESP32, Arduino C++, SHT3x, I2C |
 
-# |---|---|
+| Communication | Wi-Fi, MQTT, HTTP, UDP, UART |
 
-# | Embedded platform | ESP32 |
+| Desktop | Python, Tkinter |
 
-# | Embedded programming | Arduino C++ |
+| Mobile | Flutter, Dart, Android |
 
-# | Sensor | SHT3x |
+| Packaging | Inno Setup, Flutter build tools |
 
-# | Sensor interface | I2C |
+| Version Control | Git, GitHub |
 
-# | Serial communication | UART / USB |
 
-# | Wireless communication | Wi-Fi |
 
-# | Messaging protocol | MQTT |
+\---
 
-# | Network discovery | UDP |
 
-# | Local API | HTTP / JSON |
 
-# | Desktop application | Python, Tkinter |
+\## Repository Structure
 
-# | Mobile application | Flutter, Dart, Android |
 
-# | Software testing | Python tests, Flutter tests |
 
-# | Firmware deployment | ESP32 flashing tools |
+```text
 
-# | Windows packaging | Inno Setup |
+IoT-Monitor/
 
-# | Android packaging | Flutter APK build |
+├── Firmware/
 
-# | Version control | Git, GitHub |
+│   └── Firmware.ino
 
-# 
+├── Desktop/
 
-# \---
+│   ├── app.py
 
-# 
+│   ├── sync\_server.py
 
-# \## Repository structure
+│   ├── flash\_worker.py
 
-# 
+│   ├── firmware/
 
-# ```text
+│   │   └── manifest.json
 
-# IoT-Monitor/
+│   ├── build\_beta\_installer.py
 
-# ├── Firmware/
+│   ├── build\_portable.py
 
-# │   └── Firmware.ino
+│   ├── IoT\_Monitor\_Beta.iss
 
-# │
+│   ├── requirements-build.txt
 
-# ├── Desktop/
+│   ├── test\_sync\_server.py
 
-# │   ├── app.py
+│   └── test\_sync\_graph\_api.py
 
-# │   ├── sync\_server.py
+├── Android/
 
-# │   ├── flash\_worker.py
+│   ├── source/
 
-# │   ├── firmware/
+│   ├── app/
 
-# │   │   └── manifest.json
+│   ├── NAPRAVI\_APK.bat
 
-# │   ├── requirements-build.txt
+│   └── test\_protocol.py
 
-# │   ├── build\_beta\_installer.py
+├── assets/
 
-# │   ├── build\_portable.py
+│   └── images/
 
-# │   ├── IoT\_Monitor\_Beta.iss
+├── .gitignore
 
-# │   ├── pripremi\_firmware.py
+└── README.md
 
-# │   ├── azuriraj\_firmware.py
+```
 
-# │   ├── preuzmi\_cp210x.py
 
-# │   ├── NAPRAVI\_TEST\_INSTALER.bat
 
-# │   ├── napravi\_portable.bat
+\---
 
-# │   ├── test\_sync\_server.py
 
-# │   └── test\_sync\_graph\_api.py
 
-# │
+\## Getting Started
 
-# ├── Android/
 
-# │   ├── source/
 
-# │   ├── app/
+\### Option 1 - Use prebuilt applications
 
-# │   ├── NAPRAVI\_APK.bat
+1\. Download the desktop installer from the Releases section.
 
-# │   └── test\_protocol.py
+2\. Install the Windows desktop application.
 
-# │
+3\. Connect an ESP32 device over USB.
 
-# ├── assets/
+4\. Flash or update firmware if needed.
 
-# │   └── images/
+5\. Configure the device for your local Wi-Fi network.
 
-# │
+6\. Start monitoring measurements.
 
-# ├── .gitignore
+7\. Install the Android APK on a phone connected to the same network.
 
-# └── README.md
+8\. Pair the mobile app with the desktop app.
 
-# ```
 
-# 
 
-# \### Source code organization
+\### Option 2 - Build from source
 
-# 
 
-# \- `Firmware/` - ESP32 embedded firmware.
 
-# \- `Desktop/` - Windows desktop application, synchronization server, firmware flashing tools and installer scripts.
+\#### Firmware
 
-# \- `Android/source/` - Maintained Android application source files.
+Open `Firmware/Firmware.ino` in Arduino IDE, install ESP32 board support and required libraries, then compile and upload to the ESP32 board.
 
-# \- `Android/app/` - Complete Flutter project used for application builds.
 
-# \- `assets/images/` - Application screenshots and hardware photographs.
 
-# 
+\#### Desktop
 
-# The Android build script copies maintained Dart, Kotlin, manifest, test and dependency files from `source/` into `app/`.
+The `Desktop/` folder contains the Python application and build scripts.
 
-# 
 
-# Both directories are retained to preserve the existing build workflow.
 
-# 
+\#### Android
 
-# \---
+From the repository root:
 
-# 
 
-# \## Getting started
 
-# 
+```powershell
 
-# \### Option 1 - Install prebuilt applications
+cd Android
 
-# 
+.\\NAPRAVI\_APK.bat
 
-# The easiest way to evaluate the system is to download the prebuilt applications from the \[Releases](https://github.com/coaa-n/iot-monitor/releases) section.
+```
 
-# 
 
-# 1\. Download and install the Windows desktop application.
 
-# 2\. Connect an ESP32 development board to the computer.
+The script performs:
 
-# 3\. Install the required USB driver if necessary.
 
-# 4\. Install or update the ESP32 firmware using the desktop application.
 
-# 5\. Configure the sensor node for the local Wi-Fi network.
+```text
 
-# 6\. Start monitoring temperature and humidity.
+flutter pub get
 
-# 7\. Install the Android APK on a compatible Android device.
+flutter analyze
 
-# 8\. Connect the phone to the same local network.
+flutter test
 
-# 9\. Pair the mobile application with the desktop application.
+flutter build apk --release
 
-# 
+```
 
-# The Android device may require permission to install applications from external sources.
 
-# 
 
-# \### Option 2 - Build from source
+\---
 
-# 
 
-# Clone the repository:
 
-# 
+\## Testing
 
-# ```bash
 
-# git clone https://github.com/coaa-n/iot-monitor.git
 
-# cd iot-monitor
+This repository includes desktop and Android-side tests such as:
 
-# ```
 
-# 
 
-# \### ESP32 firmware
+\- `Desktop/test\_sync\_server.py`
 
-# 
+\- `Desktop/test\_sync\_graph\_api.py`
 
-# Open `Firmware/Firmware.ino` in Arduino IDE.
+\- `Android/test\_protocol.py`
 
-# 
+\- `Android/source/test/models\_test.dart`
 
-# Requirements:
+\- `Android/source/test/status\_graph\_test.dart`
 
-# 
 
-# \- ESP32 board support.
 
-# \- Required Arduino libraries.
+The Android build workflow also runs static analysis and Flutter tests.
 
-# \- ESP32 development board.
 
-# \- SHT3x temperature and humidity sensor.
 
-# \- USB connection.
+\---
 
-# 
 
-# Select the board and serial port corresponding to your hardware.
 
-# 
+\## Related Project
 
-# Compile and upload the firmware, then configure the device for your own Wi-Fi network and local MQTT environment.
 
-# 
 
-# Do not store personal network credentials in the source code.
+A separate project extends this system with embedded software testing and validation features:
 
-# 
 
-# \### Windows desktop application
 
-# 
+\### \[IoT Module Testing](https://github.com/coaa-n/iot-module-testing)
 
-# The `Desktop/` directory contains the Python source code, dependency file and build scripts.
 
-# 
 
-# The Windows installer build workflow is provided through:
+It demonstrates:
 
-# 
 
-# ```powershell
 
-# cd Desktop
+\- custom AT commands
 
-# .\\NAPRAVI\_TEST\_INSTALER.bat
+\- UART serial testing
 
-# ```
+\- Python automation with pytest
 
-# 
+\- functional, negative and boundary testing
 
-# The portable application build workflow is provided through:
+\- MQTT end-to-end validation
 
-# 
+\- HTML test reports
 
-# ```powershell
 
-# .\\napravi\_portable.bat
 
-# ```
+Together, the two repositories demonstrate both \*\*IoT system development\*\* and \*\*embedded software testing\*\*.
 
-# 
 
-# Review the scripts and install the required build tools and dependencies before running them.
 
-# 
+\---
 
-# Compiled firmware images and third-party driver archives are not tracked in Git.
 
-# 
 
-# The compiled factory firmware is distributed through GitHub Releases. Obtain the appropriate USB driver from its official vendor and prepare the firmware artifact required by the desktop flashing workflow before building a complete installer.
+\## Scope and Limitations
 
-# 
 
-# See the firmware preparation and driver scripts in the `Desktop/` directory.
 
-# 
+\- Designed for \*\*local-network use\*\*
 
-# \### Android application
+\- Android app depends on desktop-side services in this version
 
-# 
+\- Not intended for production deployment
 
-# Install the Flutter SDK and Android build toolchain on Windows.
+\- Deep sleep reduces device availability while saving power
 
-# 
+\- Local setup uses prototype-level security suitable for trusted LAN environments
 
-# Ensure that the `flutter` command is available on `PATH`.
+\- Do not expose the local sync interface directly to the Internet
 
-# 
 
-# Check the development environment:
 
-# 
+\---
 
-# ```powershell
 
-# flutter doctor
 
-# ```
+\## Author
 
-# 
 
-# From the repository root:
 
-# 
+\*\*Aleksandar Nikolic\*\*  
 
-# ```powershell
+Bachelor's thesis project  
 
-# cd Android
+Faculty of Technical Sciences, University of Novi Sad
 
-# .\\NAPRAVI\_APK.bat
 
-# ```
 
-# 
+\*\*Areas of interest:\*\*
 
-# The build script:
+\- Embedded systems
 
-# 
+\- Internet of Things
 
-# 1\. Prepares the Flutter Android project.
+\- Wireless communication
 
-# 2\. Copies maintained application source files.
+\- Software testing and validation
 
-# 3\. Copies Android network permissions and native configuration.
+\- Test automation
 
-# 4\. Resolves project dependencies.
+\- Industrial automation
 
-# 5\. Performs static code analysis.
 
-# 6\. Executes Flutter tests.
 
-# 7\. Generates the release APK.
-
-# 8\. Calculates the SHA-256 hash of the generated APK.
-
-# 
-
-# The validation and build process includes:
-
-# 
-
-# ```text
-
-# flutter pub get
-
-# flutter analyze
-
-# flutter test
-
-# flutter build apk --release
-
-# ```
-
-# 
-
-# If all steps succeed, the generated application is saved as:
-
-# 
-
-# ```text
-
-# Android/IoT\_Monitor\_Android\_0.2.1.apk
-
-# ```
-
-# 
-
-# \---
-
-# 
-
-# \## Testing and validation
-
-# 
-
-# The repository includes software tests covering desktop synchronization, graph API functionality, Android application models and communication protocol compatibility.
-
-# 
-
-# | Test file | Purpose |
-
-# |---|---|
-
-# | `Desktop/test\_sync\_server.py` | Local synchronization API and access validation |
-
-# | `Desktop/test\_sync\_graph\_api.py` | Historical data, graph API and parameter validation |
-
-# | `Android/test\_protocol.py` | Communication protocol compatibility |
-
-# | `models\_test.dart` | Android application data models |
-
-# | `status\_graph\_test.dart` | Android device status and graph functionality |
-
-# 
-
-# The Android build workflow also includes Flutter static analysis and automated testing.
-
-# 
-
-# No test pass count is claimed for this repository version without a recorded test execution.
-
-# 
-
-# \---
-
-# 
-
-# \## Related project - Embedded Software Testing
-
-# 
-
-# A separate hardware-based testing extension was developed to demonstrate embedded software testing and validation using a physical ESP32 device.
-
-# 
-
-# \### \[IoT Module Testing \& Validation](https://github.com/coaa-n/iot-module-testing)
-
-# 
-
-# The testing project includes:
-
-# 
-
-# \- Custom AT command interface.
-
-# \- UART serial communication.
-
-# \- Manual AT command testing.
-
-# \- Python-based automated testing.
-
-# \- pySerial and pytest.
-
-# \- Functional, negative and boundary testing.
-
-# \- MQTT end-to-end validation.
-
-# \- Automated HTML test reports.
-
-# \- Test plans and bug reports.
-
-# \- Git-based version control.
-
-# 
-
-# The separate testing project achieved \*\*14 out of 14 passing hardware-based tests\*\* in a recorded test run.
-
-# 
-
-# It extends the original IoT system for testing purposes without replacing the original thesis firmware.
-
-# 
-
-# Together, the two repositories demonstrate both embedded IoT system development and embedded software testing.
-
-# 
-
-# \---
-
-# 
-
-# \## Release versions
-
-# 
-
-# | Component | Version |
-
-# |---|---|
-
-# | Windows desktop application | 0.9.2 Beta |
-
-# | Android application | 0.2.1 |
-
-# | Repository release | v0.9.2-beta |
-
-# | Project status | Academic prototype |
-
-# 
-
-# \[Browse GitHub Releases](https://github.com/coaa-n/iot-monitor/releases)
-
-# 
-
-# \---
-
-# 
-
-# \## Scope and limitations
-
-# 
-
-# \- Designed for local-network monitoring rather than Internet-wide remote access.
-
-# \- The Android application depends on the local desktop-side services in this edition.
-
-# \- Deep sleep trades continuous device availability for reduced active time.
-
-# \- Sensor measurements are not presented as laboratory-calibrated measurements.
-
-# \- The setup access point uses a shared demonstration password.
-
-# \- The local synchronization interface uses a five-character pairing code over HTTP.
-
-# \- These security mechanisms are intended for demonstration on trusted local networks, not production deployment.
-
-# \- Do not expose the local synchronization interface directly to the Internet.
-
-# \- Local credentials, private configuration files, databases, build caches and generated packages should be excluded from source control.
-
-# 
-
-# \---
-
-# 
-
-# \## Author
-
-# 
-
-# \*\*Aleksandar Nikolic\*\*
-
-# 
-
-# Bachelor's thesis project
-
-# 
-
-# Faculty of Technical Sciences  
-
-# University of Novi Sad
-
-# 
-
-# Field of study: Measurement and Control Engineering
-
-# 
-
-# Areas of interest:
-
-# 
-
-# \- Embedded systems
-
-# \- Internet of Things
-
-# \- Wireless communication
-
-# \- Software testing and validation
-
-# \- Test automation
-
-# \- Industrial automation
-
-# 
-
-# \*\*GitHub:\*\* \[coaa-n](https://github.com/coaa-n)
+\*\*GitHub:\*\* \[coaa-n](https://github.com/coaa-n)
 
