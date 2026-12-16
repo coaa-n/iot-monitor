@@ -1,0 +1,62 @@
+# Python
+.venv/
+venv/
+.build_venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build artifacts
+build/
+.build/
+dist/
+*.exe
+*.apk
+*.aab
+*.bin
+*.zip
+
+# Flutter / Android
+.dart_tool/
+.gradle/
+.flutter-plugins
+.flutter-plugins-dependencies
+local.properties
+key.properties
+*.jks
+*.keystore
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+reports/
+
+# Secrets
+.env
+.env.*
+secrets.json
+secrets.h
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE
+.idea/
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini
+# Include Gradle Wrapper
+!Android/app/android/gradlew
+!Android/app/android/gradlew.bat
+!Android/app/android/gradle/wrapper/gradle-wrapper.jar
+
+# Local user configuration
+phone_sync_token.txt
+.env
+.env.*

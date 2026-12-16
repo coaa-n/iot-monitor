@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "chip": "esp32",
+  "offset": "0x0",
+  "image": "IoTMonitor.factory.bin",
+  "size_bytes": 4194304,
+  "sha256": "ffac374a59e8ac4da1ce37b7de80b9e996f1bad751a721f2d9a3e2dcb5b842eb",
+  "board": "ESP32 DevKit / ESP32-WROOM-32",
+  "version": "USB-setup-v1"
+}
